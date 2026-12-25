@@ -502,7 +502,7 @@
       phone: "+91-9585793403",
       location: "Madurai, Tamil Nadu, India",
       github: "https://github.com/Baskar046",
-      linkedin: "https://www.linkedin.com/in/selva-baskar-placeholder",
+      linkedin: "https://www.linkedin.com/in/selvabaskar-s-34a77236a",
       strengths: [
         "Analytical Thinking",
         "Problem Solving",
@@ -687,6 +687,28 @@
         }
       };
 
+      // Reliable copy-to-clipboard using execCommand fallback for iframe compatibility
+      const copyNumberToClipboard = () => {
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = PROFILE.phone;
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          const copied = document.execCommand("copy");
+          document.body.removeChild(textArea);
+          if (copied) {
+            triggerToast("Number copied to clipboard: " + PROFILE.phone);
+          } else {
+            triggerToast("Unable to copy automatically. phone: " + PROFILE.phone);
+          }
+        } catch (err) {
+          triggerToast("Number: " + PROFILE.phone);
+        }
+      };
+
       const filteredSkills =
         skillFilter === "all"
           ? SKILL_CATEGORIES
@@ -773,10 +795,6 @@
                     <a href={`mailto:${PROFILE.email}`} className="contact-chip">
                       <i className="bi bi-envelope-fill text-primary"></i>
                       <span>{PROFILE.email}</span>
-                    </a>
-                    <a href={`tel:${PROFILE.phone}`} className="contact-chip">
-                      <i className="bi bi-telephone-fill text-info"></i>
-                      <span>{PROFILE.phone}</span>
                     </a>
                     <a
                       href={PROFILE.linkedin}
@@ -1082,6 +1100,13 @@
                       <div className="small text-muted-theme fw-semibold mb-1">Phone</div>
                       <div className="fw-semibold mb-3">{PROFILE.phone}</div>
                     </div>
+                      <button
+                      type="button"
+                      className="btn btn-outline-theme btn-sm py-2 px-3"
+                      onClick={copyNumberToClipboard}
+                    >
+                      <i className="bi bi-clipboard me-1"></i> Copy Number
+                    </button>
                   </div>
                 </div>
 
@@ -1100,7 +1125,7 @@
                 <div className="col-12">
                   <div className="d-flex flex-wrap justify-content-center gap-3 pt-2">
                     <a
-                      href={PROFILE.linkedin}
+                      href="https://www.linkedin.com/in/selvabaskar-s-34a77236a/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-accent px-4"
