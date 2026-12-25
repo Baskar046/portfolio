@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selva Baskar S | Technical &amp; Application Support Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <style>
+    /* CSS Design Tokens for Dark (default) and Light themes */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1c2842;
+      --bg-nav: rgba(11, 17, 32, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-secondary: #38bdf8;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(99, 102, 241, 0.4);
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --chip-bg: rgba(99, 102, 241, 0.12);
+      --chip-text: #a5b4fc;
+      --badge-subtle-bg: rgba(56, 189, 248, 0.12);
+      --badge-subtle-text: #7dd3fc;
+      --input-bg: #0f172a;
+      --hero-glow: radial-gradient(circle at 20% 25%, rgba(99, 102, 241, 0.18), transparent 45%),
+                   radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.14), transparent 45%);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-nav: rgba(248, 250, 252, 0.9);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #0284c7;
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-accent: rgba(79, 70, 229, 0.35);
+      --shadow-soft: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+      --chip-bg: rgba(79, 70, 229, 0.08);
+      --chip-text: #4338ca;
+      --badge-subtle-bg: rgba(2, 132, 199, 0.1);
+      --badge-subtle-text: #0369a1;
+      --input-bg: #ffffff;
+      --hero-glow: radial-gradient(circle at 20% 25%, rgba(79, 70, 229, 0.1), transparent 45%),
+                   radial-gradient(circle at 80% 30%, rgba(2, 132, 199, 0.09), transparent 45%);
+    }
+
+    /* Base & Typography */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .text-secondary-theme {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-muted-theme {
+      color: var(--text-muted) !important;
+    }
+
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navbar */
+    .portfolio-navbar {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-primary) !important;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--text-secondary) !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.85rem !important;
+      border-radius: 0.5rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--text-primary) !important;
+      background-color: var(--chip-bg);
+    }
+
+    .theme-toggle-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.65rem;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    .navbar-toggler {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: var(--hero-glow), var(--bg-primary);
+      padding-top: 7.5rem;
+      padding-bottom: 5rem;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--border-accent);
+      color: var(--chip-text);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-accent {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 0.7rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.55);
+      opacity: 0.96;
+    }
+
+    .btn-outline-theme {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 0.7rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-theme:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.65rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Section Styling */
+    .portfolio-section {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-secondary);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Cards */
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .theme-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Hero Code / Profile Terminal Card */
+    .terminal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .terminal-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .terminal-body {
+      padding: 1.25rem 1.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.75;
+    }
+
+    /* Filter Tabs */
+    .filter-tab {
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .filter-tab.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    /* Skill & Strength Badges */
+    .skill-badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.55rem;
+      background-color: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid rgba(99, 102, 241, 0.16);
+    }
+
+    .tech-badge {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 0.5rem;
+      background-color: var(--badge-subtle-bg);
+      color: var(--badge-subtle-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.75rem;
+      background: var(--chip-bg);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Experience Timeline */
+    .timeline-wrapper {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 2px solid var(--border-accent);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -9px;
+      top: 1.75rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 0 4px var(--bg-primary);
+    }
+
+    /* Modal Backdrop & Dialog */
+    .custom-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 1060;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .custom-modal-dialog {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 1.1rem;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Form Controls */
+    .form-control-theme {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.65rem;
+      padding: 0.68rem 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control-theme:focus {
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .form-control-theme::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Floating Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1.2rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      animation: slideUpToast 0.25s ease-out;
+    }
+
+    @keyframes slideUpToast {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .portfolio-footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      padding: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- React Root Mount -->
+  <div id="root"></div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- React 18 & ReactDOM 18 via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // ---------------------------------------------------------
+    // Portfolio Data (Extracted exactly from Selva Baskar S's resume)
+    // ---------------------------------------------------------
+    const PROFILE = {
+      name: "Selva Baskar S",
+      brand: "<SelvaBaskar />",
+      title: "Customer Support Executive | Aspiring Technical & Application Support Engineer",
+      intro:
+        "B.Sc. Computer Science graduate with hands-on experience in customer issue investigation, structured troubleshooting, and working knowledge of Java, SQL/MySQL, JDBC, and REST APIs.",
+      summary:
+        "Customer Support Executive with a B.Sc. in Computer Science and experience investigating customer-reported service issues, clarifying user needs, communicating resolutions, and escalating complex cases. Brings a customer-first mindset, structured troubleshooting, and working knowledge of Java, SQL/MySQL, JDBC, and REST APIs. Aims to help teams improve user satisfaction, reduce repeat issues through accurate investigation and documentation, support timely issue resolution, and collaborate effectively with technical teams in a Technical Support or Application Support role.",
+      email: "sselvabaskar046@gmail.com",
+      phone: "+91-9585793403",
+      location: "Madurai, Tamil Nadu, India",
+      github: "https://github.com/Baskar046",
+      linkedin: "https://www.linkedin.com/in/selva-baskar-placeholder",
+      strengths: [
+        "Analytical Thinking",
+        "Problem Solving",
+        "Troubleshooting Mindset",
+        "Clear Communication",
+        "Teamwork",
+        "Willingness to Learn",
+      ],
+    };
+
+    const SKILL_CATEGORIES = [
+      {
+        id: "support",
+        title: "Technical Support",
+        icon: "bi-headset",
+        skills: [
+          "Issue Analysis",
+          "Basic Application Troubleshooting",
+          "Problem Investigation",
+          "Issue Escalation",
+          "User Communication",
+        ],
+      },
+      {
+        id: "programming",
+        title: "Programming",
+        icon: "bi-code-slash",
+        skills: ["Core Java", "OOP", "Collections", "Exception Handling"],
+      },
+      {
+        id: "database",
+        title: "Database",
+        icon: "bi-database",
+        skills: [
+          "SQL",
+          "MySQL",
+          "CRUD Operations",
+          "Joins",
+          "Subqueries",
+          "Aggregate Functions",
+        ],
+      },
+      {
+        id: "tools",
+        title: "Tools & APIs",
+        icon: "bi-tools",
+        skills: ["JDBC", "REST API", "Postman", "Git", "GitHub"],
+      },
+      {
+        id: "os",
+        title: "OS & Networking",
+        icon: "bi-hdd-network",
+        skills: [
+          "Windows/Linux command basics",
+          "Networking Fundamentals",
+          "Connectivity Troubleshooting Concepts",
+        ],
+      },
+      {
+        id: "testing",
+        title: "Testing Knowledge",
+        icon: "bi-shield-check",
+        skills: [
+          "SDLC",
+          "STLC",
+          "Functional Testing",
+          "Regression Testing",
+          "Test Cases",
+          "Selenium WebDriver",
+          "TestNG",
+        ],
+      },
+    ];
+
+    const EXPERIENCE = [
+      {
+        role: "Customer Support Executive",
+        company: "Koinpark",
+        location: "Tamil Nadu, India",
+        duration: "May 2026 – Present",
+        responsibilities: [
+          "Handle customer queries about services and application-related concerns, asking clear follow-up questions to understand the issue and gather relevant details.",
+          "Review reported problems systematically, identify possible causes from the available information, and guide customers through appropriate troubleshooting steps within support procedures.",
+          "Explain resolutions and next steps in clear, customer-friendly language to help users understand the outcome and reduce confusion during support interactions.",
+          "Recognize issues that require further investigation and escalate unresolved or complex cases to the appropriate team with relevant context.",
+          "Manage multiple support requests while maintaining professional communication, attention to detail, and adherence to established workflows.",
+          "Use customer feedback and recurring issue patterns to provide accurate case details, supporting consistent follow-up and smoother collaboration with internal teams.",
+        ],
+      },
+    ];
+
+    const PROJECTS = [
+      {
+        id: "student-crud",
+        title: "Student Management CRUD Operation",
+        subtitle: "Console-based Backend Application",
+        techStack: ["Java", "JDBC", "MySQL", "OOP", "SQL"],
+        description:
+          "Menu-driven, terminal-based Java application to manage student records without the overhead of a graphical user interface.",
+        highlights: [
+          "Implemented core CRUD workflow: create new student records, retrieve and display existing records, update stored details, and delete records when required.",
+          "Connected the Java application to a MySQL database through JDBC to execute database operations and maintain student information persistently.",
+          "Used Core Java and object-oriented programming principles to structure the application logic and separate user actions from database interactions.",
+          "Worked with SQL-based data operations and designed the project around practical record-management tasks, reinforcing database connectivity and backend application fundamentals.",
+          "Focused on clear console input/output, database-driven operations, and maintainable business logic rather than GUI development.",
+        ],
+        githubUrl: "https://github.com/Baskar046",
+      },
+    ];
+
+    const EDUCATION = {
+      institution: "Nadar Mahajana Sangam S. Vellaisamy Nadar Arts & Science College",
+      degree: "Bachelor of Science in Computer Science (B.Sc. CS)",
+      location: "Madurai, Tamil Nadu",
+      years: "2022 – 2025",
+    };
+
+    const NAV_LINKS = [
+      { label: "About", href: "#about" },
+      { label: "Skills", href: "#skills" },
+      { label: "Experience", href: "#experience" },
+      { label: "Projects", href: "#projects" },
+      { label: "Education", href: "#education" },
+      { label: "Contact", href: "#contact" },
+    ];
+
+    // ---------------------------------------------------------
+    // Main Portfolio App Component
+    // ---------------------------------------------------------
+    function App() {
+      const [theme, setTheme] = useState("dark");
+      const [skillFilter, setSkillFilter] = useState("all");
+      const [selectedProject, setSelectedProject] = useState(null);
+      const [toastMessage, setToastMessage] = useState("");
+
+      // Apply theme attribute to document root
+      useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+      }, [theme]);
+
+      // Close modal on Escape key
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === "Escape") {
+            setSelectedProject(null);
+          }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+      }, []);
+
+      const toggleTheme = () => {
+        setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+      };
+
+      const triggerToast = (msg) => {
+        setToastMessage(msg);
+        setTimeout(() => {
+          setToastMessage("");
+        }, 3000);
+      };
+
+      // Reliable copy-to-clipboard using execCommand fallback for iframe compatibility
+      const copyEmailToClipboard = () => {
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = PROFILE.email;
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          const copied = document.execCommand("copy");
+          document.body.removeChild(textArea);
+          if (copied) {
+            triggerToast("Email copied to clipboard: " + PROFILE.email);
+          } else {
+            triggerToast("Unable to copy automatically. Email: " + PROFILE.email);
+          }
+        } catch (err) {
+          triggerToast("Email: " + PROFILE.email);
+        }
+      };
+
+      const filteredSkills =
+        skillFilter === "all"
+          ? SKILL_CATEGORIES
+          : SKILL_CATEGORIES.filter((cat) => cat.id === skillFilter);
+
+      return (
+        <div>
+          {/* 1. Header / Responsive Navbar */}
+          <nav className="navbar navbar-expand-lg fixed-top portfolio-navbar">
+            <div className="container">
+              <a className="navbar-brand" href="#hero">
+                {PROFILE.brand}
+              </a>
+
+              <div className="d-flex align-items-center gap-2 order-lg-3">
+                <button
+                  type="button"
+                  className="theme-toggle-btn"
+                  onClick={toggleTheme}
+                  aria-label="Toggle dark or light theme"
+                  title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                >
+                  <i className={`bi ${theme === "dark" ? "bi-sun-fill" : "bi-moon-stars-fill"}`}></i>
+                </button>
+                <button
+                  className="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#mainNavbar"
+                  aria-controls="mainNavbar"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <i className="bi bi-list fs-4"></i>
+                </button>
+              </div>
+
+              <div className="collapse navbar-collapse order-lg-2" id="mainNavbar">
+                <ul className="navbar-nav ms-auto me-lg-3 mb-2 mb-lg-0 gap-lg-1">
+                  {NAV_LINKS.map((link) => (
+                    <li className="nav-item" key={link.href}>
+                      <a className="nav-link" href={link.href}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </nav>
+
+          {/* 2. Hero Section */}
+          <header id="hero" className="hero-section">
+            <div className="container">
+              <div className="row align-items-center justify-content-center text-center g-4">
+                <div className="col-lg-9">
+                  <div className="status-pill mb-3">
+                    <span className="status-dot"></span>
+                    <span>Open to Technical &amp; Application Support Roles</span>
+                  </div>
+
+                  <h1 className="display-4 fw-bold mb-2" style={{ letterSpacing: "-0.03em" }}>
+                    Hi, I&apos;m <span className="gradient-text">{PROFILE.name}</span>
+                  </h1>
+
+                  <p className="h5 fw-semibold text-secondary-theme mb-3">
+                    {PROFILE.title}
+                  </p>
+
+                  <p className="lead text-secondary-theme mx-auto mb-4" style={{ fontSize: "1.05rem", maxWidth: "700px" }}>
+                    {PROFILE.intro}
+                  </p>
+
+                  <div className="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                    <a href="#projects" className="btn btn-accent">
+                      <i className="bi bi-folder2-open me-2"></i>View Projects
+                    </a>
+                    <a href="#contact" className="btn btn-outline-theme">
+                      <i className="bi bi-envelope me-2"></i>Contact Me
+                    </a>
+                  </div>
+
+                  <div className="d-flex flex-wrap justify-content-center gap-2">
+                    <a href={`mailto:${PROFILE.email}`} className="contact-chip">
+                      <i className="bi bi-envelope-fill text-primary"></i>
+                      <span>{PROFILE.email}</span>
+                    </a>
+                    <a href={`tel:${PROFILE.phone}`} className="contact-chip">
+                      <i className="bi bi-telephone-fill text-info"></i>
+                      <span>{PROFILE.phone}</span>
+                    </a>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-chip"
+                    >
+                      <i className="bi bi-linkedin text-primary"></i>
+                      <span>LinkedIn</span>
+                    </a>
+                    <a
+                      href={PROFILE.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-chip"
+                    >
+                      <i className="bi bi-github"></i>
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          {/* 3. About / Professional Summary */}
+          <section id="about" className="portfolio-section">
+            <div className="container">
+              <div className="row justify-content-center">
+                <div className="col-lg-10">
+                  <div className="text-center mb-4">
+                    <div className="section-eyebrow">About Me</div>
+                    <h2 className="section-title">Professional Summary</h2>
+                  </div>
+
+                  <div className="theme-card p-4 p-md-5">
+                    <p className="text-secondary-theme mb-4" style={{ fontSize: "1.03rem" }}>
+                      {PROFILE.summary}
+                    </p>
+
+                    <div className="pt-3 border-top" style={{ borderColor: "var(--border-color)" }}>
+                      <h6 className="fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i className="bi bi-stars text-info"></i>
+                        Additional Strengths
+                      </h6>
+                      <div className="d-flex flex-wrap gap-2">
+                        {PROFILE.strengths.map((strength) => (
+                          <span key={strength} className="skill-badge">
+                            {strength}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Technical Skills with Interactive Filter Tabs */}
+          <section id="skills" className="portfolio-section section-alt">
+            <div className="container">
+              <div className="text-center mb-4">
+                <div className="section-eyebrow">Capabilities</div>
+                <h2 className="section-title">Technical Skills</h2>
+                <p className="text-secondary-theme mx-auto" style={{ maxWidth: "600px" }}>
+                  Filter by category to explore my technical support, programming, database, API, networking, and testing skills.
+                </p>
+              </div>
+
+              {/* Filter Tabs */}
+              <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button
+                  type="button"
+                  className={`filter-tab ${skillFilter === "all" ? "active" : ""}`}
+                  onClick={() => setSkillFilter("all")}
+                >
+                  All Categories
+                </button>
+                {SKILL_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className={`filter-tab ${skillFilter === cat.id ? "active" : ""}`}
+                    onClick={() => setSkillFilter(cat.id)}
+                  >
+                    {cat.title}
+                  </button>
+                ))}
+              </div>
+
+              {/* Skills Grid */}
+              <div className="row g-4">
+                {filteredSkills.map((cat) => (
+                  <div className="col-md-6 col-lg-4" key={cat.id}>
+                    <div className="theme-card theme-card-hover p-4 h-100">
+                      <div className="d-flex align-items-center gap-3 mb-3">
+                        <div className="icon-box">
+                          <i className={`bi ${cat.icon}`}></i>
+                        </div>
+                        <h5 className="fw-bold mb-0">{cat.title}</h5>
+                      </div>
+                      <div className="d-flex flex-wrap gap-2">
+                        {cat.skills.map((skill) => (
+                          <span className="skill-badge" key={skill}>
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. Experience Timeline */}
+          <section id="experience" className="portfolio-section">
+            <div className="container">
+              <div className="text-center mb-5">
+                <div className="section-eyebrow">Career Journey</div>
+                <h2 className="section-title">Experience</h2>
+              </div>
+
+              <div className="row justify-content-center">
+                <div className="col-lg-10">
+                  <div className="timeline-wrapper">
+                    {EXPERIENCE.map((exp, idx) => (
+                      <div key={idx} className="position-relative">
+                        <div className="timeline-dot"></div>
+                        <div className="theme-card p-4 p-md-5">
+                          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+                            <div>
+                              <h4 className="fw-bold mb-1">{exp.role}</h4>
+                              <div className="d-flex flex-wrap align-items-center gap-3 text-secondary-theme">
+                                <span className="fw-semibold" style={{ color: "var(--accent-secondary)" }}>
+                                  <i className="bi bi-building me-1"></i>
+                                  {exp.company}
+                                </span>
+                                <span>
+                                  <i className="bi bi-geo-alt me-1"></i>
+                                  {exp.location}
+                                </span>
+                              </div>
+                            </div>
+                            <span className="tech-badge align-self-start">
+                              <i className="bi bi-calendar3 me-1"></i>
+                              {exp.duration}
+                            </span>
+                          </div>
+
+                          <ul className="list-unstyled mb-0 d-flex flex-column gap-2 mt-3">
+                            {exp.responsibilities.map((item, i) => (
+                              <li key={i} className="d-flex align-items-start gap-2 text-secondary-theme">
+                                <i className="bi bi-check2-circle mt-1 flex-shrink-0" style={{ color: "var(--accent-secondary)" }}></i>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 6. Projects Section with Interactive Modal */}
+          <section id="projects" className="portfolio-section section-alt">
+            <div className="container">
+              <div className="text-center mb-5">
+                <div className="section-eyebrow">Featured Work</div>
+                <h2 className="section-title">Projects</h2>
+              </div>
+
+              <div className="row justify-content-center g-4">
+                {PROJECTS.map((project) => (
+                  <div className="col-lg-9" key={project.id}>
+                    <div className="theme-card theme-card-hover p-4 p-md-5">
+                      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-3">
+                        <div>
+                          <div className="d-flex align-items-center gap-2 mb-1">
+                            <i className="bi bi-terminal-fill fs-5" style={{ color: "var(--accent-secondary)" }}></i>
+                            <span className="font-mono-code text-muted-theme small">{project.subtitle}</span>
+                          </div>
+                          <h3 className="fw-bold mb-2">{project.title}</h3>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-accent btn-sm align-self-start"
+                          onClick={() => setSelectedProject(project)}
+                        >
+                          <i className="bi bi-arrows-fullscreen me-1"></i> View Details
+                        </button>
+                      </div>
+
+                      <div className="d-flex flex-wrap gap-2 mb-3">
+                        {project.techStack.map((tech) => (
+                          <span className="tech-badge" key={tech}>
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="text-secondary-theme mb-3">{project.description}</p>
+
+                      <ul className="list-unstyled mb-0 d-flex flex-column gap-2">
+                        {project.highlights.slice(0, 3).map((point, idx) => (
+                          <li key={idx} className="d-flex align-items-start gap-2 text-secondary-theme small">
+                            <i className="bi bi-chevron-right mt-1 flex-shrink-0" style={{ color: "var(--accent-primary)" }}></i>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 7. Education Section */}
+          <section id="education" className="portfolio-section">
+            <div className="container">
+              <div className="text-center mb-5">
+                <div className="section-eyebrow">Academic Background</div>
+                <h2 className="section-title">Education</h2>
+              </div>
+
+              <div className="row justify-content-center">
+                <div className="col-lg-9">
+                  <div className="theme-card theme-card-hover p-4 p-md-5">
+                    <div className="d-flex flex-column flex-md-row align-items-md-center gap-4">
+                      <div className="icon-box" style={{ width: "60px", height: "60px", fontSize: "1.75rem" }}>
+                        <i className="bi bi-mortarboard-fill"></i>
+                      </div>
+                      <div className="flex-grow-1">
+                        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-1">
+                          <h4 className="fw-bold mb-0">{EDUCATION.degree}</h4>
+                          <span className="tech-badge align-self-start">{EDUCATION.years}</span>
+                        </div>
+                        <p className="fw-semibold mb-1" style={{ color: "var(--accent-secondary)" }}>
+                          {EDUCATION.institution}
+                        </p>
+                        <p className="text-secondary-theme mb-0 small">
+                          <i className="bi bi-geo-alt me-1"></i>
+                          {EDUCATION.location}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 8. Contact Section */}
+          <section id="contact" className="portfolio-section section-alt">
+            <div className="container">
+              <div className="text-center mb-5">
+                <div className="section-eyebrow">Get In Touch</div>
+                <h2 className="section-title">Contact</h2>
+                <p className="text-secondary-theme mx-auto" style={{ maxWidth: "560px" }}>
+                  Feel free to reach out for Technical Support, Application Support, or collaboration opportunities.
+                </p>
+              </div>
+
+              <div className="row g-4 justify-content-center">
+                {/* Email Card */}
+                <div className="col-md-6 col-lg-4">
+                  <div className="theme-card theme-card-hover p-4 h-100 text-center d-flex flex-column align-items-center justify-content-between">
+                    <div className="d-flex flex-column align-items-center">
+                      <div className="icon-box mb-3" style={{ width: "52px", height: "52px", fontSize: "1.4rem" }}>
+                        <i className="bi bi-envelope-fill"></i>
+                      </div>
+                      <div className="small text-muted-theme fw-semibold mb-1">Email</div>
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="fw-semibold text-break text-decoration-none mb-3"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {PROFILE.email}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-outline-theme btn-sm py-2 px-3"
+                      onClick={copyEmailToClipboard}
+                    >
+                      <i className="bi bi-clipboard me-1"></i> Copy Email
+                    </button>
+                  </div>
+                </div>
+
+                {/* Phone Card */}
+                <div className="col-md-6 col-lg-4">
+                  <div className="theme-card theme-card-hover p-4 h-100 text-center d-flex flex-column align-items-center justify-content-between">
+                    <div className="d-flex flex-column align-items-center">
+                      <div className="icon-box mb-3" style={{ width: "52px", height: "52px", fontSize: "1.4rem" }}>
+                        <i className="bi bi-telephone-fill"></i>
+                      </div>
+                      <div className="small text-muted-theme fw-semibold mb-1">Phone</div>
+                      <div className="fw-semibold mb-3">{PROFILE.phone}</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Location Card */}
+                <div className="col-md-6 col-lg-4">
+                  <div className="theme-card theme-card-hover p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center">
+                    <div className="icon-box mb-3" style={{ width: "52px", height: "52px", fontSize: "1.4rem" }}>
+                      <i className="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div className="small text-muted-theme fw-semibold mb-1">Location</div>
+                    <div className="fw-semibold">{PROFILE.location}</div>
+                  </div>
+                </div>
+
+                {/* Social Links Row */}
+                <div className="col-12">
+                  <div className="d-flex flex-wrap justify-content-center gap-3 pt-2">
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-accent px-4"
+                    >
+                      <i className="bi bi-linkedin me-2"></i>LinkedIn
+                    </a>
+                    <a
+                      href={PROFILE.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline-theme px-4"
+                    >
+                      <i className="bi bi-github me-2"></i>GitHub
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 9. Footer */}
+          <footer className="portfolio-footer">
+            <div className="container text-center">
+              <p className="mb-0 text-secondary-theme small">
+                &copy; 2026 {PROFILE.name}. Built with HTML, CSS, Bootstrap &amp; ReactJS.
+              </p>
+            </div>
+          </footer>
+
+          {/* Project Detail Modal */}
+          {selectedProject && (
+            <div
+              className="custom-modal-backdrop"
+              onClick={() => setSelectedProject(null)}
+              role="dialog"
+              aria-modal="true"
+            >
+              <div
+                className="custom-modal-dialog p-4 p-md-5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="d-flex justify-content-between align-items-start gap-3 mb-3">
+                  <div>
+                    <span className="font-mono-code text-muted-theme small">
+                      {selectedProject.subtitle}
+                    </span>
+                    <h3 className="fw-bold mt-1 mb-0">{selectedProject.title}</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className="theme-toggle-btn flex-shrink-0"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="Close modal"
+                  >
+                    <i className="bi bi-x-lg"></i>
+                  </button>
+                </div>
+
+                <div className="d-flex flex-wrap gap-2 mb-3">
+                  {selectedProject.techStack.map((tech) => (
+                    <span className="tech-badge" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="text-secondary-theme mb-3">{selectedProject.description}</p>
+
+                <h6 className="fw-bold mb-2">Key Highlights</h6>
+                <ul className="list-unstyled d-flex flex-column gap-2 mb-4">
+                  {selectedProject.highlights.map((point, idx) => (
+                    <li key={idx} className="d-flex align-items-start gap-2 text-secondary-theme small">
+                      <i className="bi bi-check2-circle mt-1 flex-shrink-0" style={{ color: "var(--accent-secondary)" }}></i>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="d-flex flex-wrap gap-2 justify-content-end">
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-theme"
+                  >
+                    <i className="bi bi-github me-2"></i>View on GitHub
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-accent"
+                    onClick={() => setSelectedProject(null)}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Toast Notification */}
+          {toastMessage && (
+            <div className="toast-notification" role="status">
+              <i className="bi bi-check-circle-fill" style={{ color: "#22c55e" }}></i>
+              <span>{toastMessage}</span>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
